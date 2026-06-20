@@ -26,6 +26,12 @@ struct UpcomingView: View {
                             NavigationLink(value: show) {
                                 ShowRowView(show: show)
                             }
+                            .swipeActions(edge: .leading) {
+                                Button("Attend") {
+                                    viewModel.showToMarkAttended = show
+                                }
+                                .tint(Color.green)
+                            }
                         }
                         .onDelete { indexSet in
                             let shows = viewModel.filteredShows(allShows)
@@ -50,6 +56,9 @@ struct UpcomingView: View {
             }
             .sheet(isPresented: $vm.showingAddSheet) {
                 AddEditShowView(initialStatus: .upcoming)
+            }
+            .sheet(item: $vm.showToMarkAttended) { show in
+                MarkAttendedSheet(show: show, viewModel: viewModel)
             }
         }
     }

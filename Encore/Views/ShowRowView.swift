@@ -65,5 +65,4 @@ struct ShowRowView: View {
     return ShowRowView(show: mgk)
         .padding()
         .modelContainer(container)
-        .previewLayout(.sizeThatFits)
 }
