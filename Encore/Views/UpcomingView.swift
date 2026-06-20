@@ -45,7 +45,7 @@ struct UpcomingView: View {
             .navigationBarTitle("Upcoming")
             .navigationDestination(for: Show.self) {
                 show in
-                // ShowDetailView
+                ShowDetailView(show: show)
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
